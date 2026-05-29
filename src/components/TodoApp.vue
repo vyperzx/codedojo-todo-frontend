@@ -8,6 +8,8 @@ const todos = ref([])
 const loading = ref(true)
 const error = ref('')
 
+const name = import.meta.env.VITE_USER_NAME
+
 async function loadTodos() {
   loading.value = true
   error.value = ''
@@ -54,7 +56,7 @@ onMounted(loadTodos)
 <template>
   <div class="app-container">
     <header class="app-header">
-      <h1 class="app-title">todos</h1>
+      <h1 class="app-title">{{name}}'s todos</h1>
       <p class="app-subtitle">stay organized, stay cool</p>
     </header>
 
