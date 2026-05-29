@@ -11,8 +11,8 @@ const emit = defineEmits(['update', 'delete'])
       v-for="todo in todos"
       :key="todo.id"
       :todo="todo"
-      @update="emit('update', $event.id, $event.fields)"
-      @delete="emit('delete', $event)"
+      @update="(id, fields) => emit('update', id, fields)"
+      @delete="(id) => emit('delete', id)"
     />
   </ul>
   <div v-else class="empty-state">

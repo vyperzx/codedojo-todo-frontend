@@ -1,16 +1,44 @@
-import * as mock from './mockTodoApi.js'
+const BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3000'
 
-const USE_MOCK = true
+export async function fetchTodos() {
+  const res = await fetch(`${BASE_URL}/api/tasks`)
+  if (!res.ok) throw new Error('Failed to fetch todos')
+  const data = await res.json()
+  return Array.isArray(data) ? data : unwrap(data)
+}
 
-// When USE_MOCK is false, replace the exports below with real fetch calls.
-// Example:
-//   export async function fetchTodos() {
-//     const res = await fetch('/api/todos')
-//     if (!res.ok) throw new Error('Failed to fetch todos')
-//     return res.json()
-//   }
+function unwrap(data) {
+  return data && typeof data === 'object' && 'data' in data ? data.data : data
+}
 
-export const fetchTodos = mock.fetchTodos
-export const createTodo = mock.createTodo
-export const updateTodo = mock.updateTodo
-export const deleteTodo = mock.deleteTodo
+export async function createTodo(title) {
+  const res = await fetch(`${BASE_URL}/api/tasks`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title }),
+  })
+  if (!res.ok) throw new Error('Failed to create todo')
+  return unwrap(await res.json())
+}
+
+export async function updateTodo(id, fields) {
+  const body = {}
+  if (fields?.title !== undefined) body.title = fields.title
+  if (fields?.completed !== undefined) body.is_completed = fields.completed
+  if (fields?.description !== undefined) body.description = fields.description
+
+  const res = await fetch(`${BASE_URL}/api/tasks/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) throw new Error('Failed to update todo')
+  return unwrap(await res.json())
+}
+
+export async function deleteTodo(id) {
+  const res = await fetch(`${BASE_URL}/api/tasks/${id}`, {
+    method: 'DELETE',
+  })
+  if (!res.ok) throw new Error('Failed to delete todo')
+}

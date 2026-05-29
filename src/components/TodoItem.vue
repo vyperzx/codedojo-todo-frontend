@@ -32,7 +32,7 @@ async function saveEdit() {
 
 async function toggleCompleted() {
   updating.value = true
-  emit('update', props.todo.id, { completed: !props.todo.completed })
+  emit('update', props.todo.id, { completed: !props.todo.is_completed })
   updating.value = false
 }
 
@@ -44,14 +44,14 @@ async function handleDelete() {
 </script>
 
 <template>
-  <li class="todo-item" :class="{ completed: todo.completed }">
+  <li class="todo-item" :class="{ completed: todo.is_completed }">
     <button
       class="todo-check"
-      :class="{ checked: todo.completed }"
+      :class="{ checked: todo.is_completed }"
       @click="toggleCompleted"
       :disabled="updating"
     >
-      <svg v-if="todo.completed" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <svg v-if="todo.is_completed" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="20 6 9 17 4 12" />
       </svg>
     </button>
