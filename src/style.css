@@ -1,0 +1,59 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0f1a;
+  --surface: #1a1a2e;
+  --surface-alt: #232340;
+  --border: #2d2d4e;
+  --primary: #7c5cfc;
+  --primary-glow: rgba(124, 92, 252, 0.35);
+  --accent: #ff6b9d;
+  --text: #e8e8f0;
+  --text-muted: #8888a0;
+  --success: #4ade80;
+  --danger: #f87171;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+html {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 20% 50%, rgba(124, 92, 252, 0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 50%, rgba(255, 107, 157, 0.06) 0%, transparent 60%);
+}
+
+#app {
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input {
+  font-family: inherit;
+  outline: none;
+}
+
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
